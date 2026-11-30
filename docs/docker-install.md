@@ -9,7 +9,7 @@ You need to have the Docker installed and ready in your system:
 ## Step 1: Clone the Repository
 First, clone the Nepal Compliance repository from GitHub:
 ```
-git clone https://github.com/yarsa/nepal-compliance.git
+git clone https://github.com/dhunganasagar/nepal-compliance.git
 ```
 Change directory into the folder:
 ```
@@ -30,17 +30,20 @@ Edit the `.env` file with your own values. For eg:
 ADMIN_PASSWORD=your-admin-password
 DB_ROOT_PASSWORD=your-db-root-password
 ```
+Create the Docker Hub repository `blipactsaward/nepal-compliance`. Set the
+`DOCKER_USERNAME` and `DOCKER_PASSWORD` GitHub Actions secrets to your Docker Hub
+username and an access token with write permission.
 ***Note: The `.env` file should be placed at the root of the project directory next to your `compose.yaml` file.***
 
 
 ## Step 3: Pull the Docker Image
 ### Pull the default `latest` tag from DockerHub
 ```
-docker pull yarsalabs/nepal-compliance
+docker pull blipactsaward/nepal-compliance:latest
 ```
 **Or**, specify a VERSION_TAG. For eg:
 ```
-docker pull yarsalabs/nepal-compliance:latest
+docker pull blipactsaward/nepal-compliance:YOUR_VERSION_TAG
 ```
 
 ## Step 4: Run Nepal Compliance with Docker Compose

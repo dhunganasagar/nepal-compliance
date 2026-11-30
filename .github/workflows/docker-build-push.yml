@@ -11,7 +11,7 @@ env:
   # 1m cache segment restore timeout to stop wasting resource time
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
   REGISTRY: docker.io
-  IMAGE_NAME: yarsalabs/nepal-compliance
+  IMAGE_NAME: blipactsaward/nepal-compliance
   APPS_JSON: ${{ vars.APPS_JSON }}
   # Pin frappe_docker to a known-good commit so upstream Containerfile changes
   # can't silently break the build (e.g. ae275df moved the app list from the
@@ -45,13 +45,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-
-      - name: Login to Docker Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -87,6 +80,13 @@ jobs:
               )' > "$GITHUB_WORKSPACE/apps.json"
           # Log only repo names + count — never the raw URLs, which may carry credentials.
           echo "APPS_JSON OK: $(jq 'length' "$GITHUB_WORKSPACE/apps.json") apps: $(jq -r '[.[].url | sub("\\.git$"; "") | sub(".*/"; "")] | join(", ")' "$GITHUB_WORKSPACE/apps.json")"
+
+      - name: Login to Docker Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build and push by digest
         id: build
