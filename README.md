@@ -13,7 +13,6 @@
 </p>
 
 <p align="center">
-  <a href="https://hub.docker.com/r/yarsalabs/nepal-compliance" rel="nofollow"><img src="https://img.shields.io/docker/pulls/yarsalabs/nepal-compliance.svg"></a>
   <a href="https://github.com/yarsa/nepal-compliance/actions/workflows/semgrep-rules.yml" rel="nofollow"><img src="https://github.com/yarsa/nepal-compliance/actions/workflows/semgrep-rules.yml/badge.svg"></a>
   <a href="https://github.com/yarsa/nepal-compliance/actions/workflows/codeql.yml" rel="nofollow"><img src="https://github.com/yarsa/nepal-compliance/actions/workflows/codeql.yml/badge.svg"></a>
   <a href="https://github.com/yarsa/nepal-compliance/actions/workflows/docker-build-push.yml" rel="nofollow"><img src="https://github.com/yarsa/nepal-compliance/actions/workflows/docker-build-push.yml/badge.svg"></a>

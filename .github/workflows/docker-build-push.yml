@@ -11,7 +11,8 @@ env:
   # 1m cache segment restore timeout to stop wasting resource time
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
   REGISTRY: docker.io
-  IMAGE_NAME: yarsalabs/nepal-compliance
+  DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+  IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/nepal-compliance
   APPS_JSON: ${{ vars.APPS_JSON }}
   # Pin frappe_docker to a known-good commit so upstream Containerfile changes
   # can't silently break the build (e.g. ae275df moved the app list from the
@@ -46,13 +47,6 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Login to Docker Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -72,6 +66,7 @@ jobs:
 
       - name: Validate APPS_JSON and write apps.json
         run: |
+          test -n "$DOCKERHUB_USERNAME" || { echo "::error::DOCKERHUB_USERNAME repository variable is empty"; exit 1; }
           test -n "$APPS_JSON" || { echo "::error::APPS_JSON repository variable is empty"; exit 1; }
           printf '%s' "$APPS_JSON" \
             | jq -e 'type == "array" and length > 0 and all(.[]; (.url | type == "string" and (length > 0)) and (.branch | type == "string" and (length > 0)))' >/dev/null \
@@ -87,6 +82,13 @@ jobs:
               )' > "$GITHUB_WORKSPACE/apps.json"
           # Log only repo names + count — never the raw URLs, which may carry credentials.
           echo "APPS_JSON OK: $(jq 'length' "$GITHUB_WORKSPACE/apps.json") apps: $(jq -r '[.[].url | sub("\\.git$"; "") | sub(".*/"; "")] | join(", ")' "$GITHUB_WORKSPACE/apps.json")"
+
+      - name: Login to Docker Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build and push by digest
         id: build
