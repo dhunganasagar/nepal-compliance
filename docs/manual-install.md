@@ -7,8 +7,8 @@
 
 ```
 MariaDB 10.6.6+                               (11.3 is recommended on develop)
-Python 3.10/11/12
-Node 18 or 20
+Python 3.14
+Node 24
 Redis 6                                       (caching and realtime updates)
 yarn 1.12+                                    (js dependency manager)
 pip 20+                                       (py dependency manager)
@@ -18,6 +18,7 @@ cron                                          (bench's scheduled jobs: automated
 For detailed pre-requisites and installation, refer to the [Frappe’s official documentation](https://docs.frappe.io/framework/user/en/installation).
 
 Nepal Compliance app is built on top of ERPNext and HRMS. Ensure that both are installed and running before installing or using this app.
+Use the matching `version-16` branches for Frappe Framework, ERPNext, and HRMS.
 
 **Ensure you are inside a working bench directory with `bench find .`**
 
@@ -31,7 +32,7 @@ Keep the bench server running in the first terminal and open a second terminal t
 First, Get ERPNext from Frappe's App Registry
 
 ```
-bench get-app erpnext
+bench get-app --branch version-16 erpnext
 ```
 
 Second, Install ERPNext on your site:
@@ -44,7 +45,7 @@ bench --site your_site_name install-app erpnext
 First, Get HRMS from Frappe's App Registry
 
 ```
-bench get-app hrms
+bench get-app --branch version-16 hrms
 ```
 
 Second, Install HRMS on your site:
