@@ -11,8 +11,7 @@ env:
   # 1m cache segment restore timeout to stop wasting resource time
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
   REGISTRY: docker.io
-  DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
-  IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/nepal-compliance
+  IMAGE_NAME: blipactsaward/nepal-compliance
   APPS_JSON: ${{ vars.APPS_JSON }}
   # Pin frappe_docker to a known-good commit so upstream Containerfile changes
   # can't silently break the build (e.g. ae275df moved the app list from the
@@ -66,7 +65,6 @@ jobs:
 
       - name: Validate APPS_JSON and write apps.json
         run: |
-          test -n "$DOCKERHUB_USERNAME" || { echo "::error::DOCKERHUB_USERNAME repository variable is empty"; exit 1; }
           test -n "$APPS_JSON" || { echo "::error::APPS_JSON repository variable is empty"; exit 1; }
           printf '%s' "$APPS_JSON" \
             | jq -e 'type == "array" and length > 0 and all(.[]; (.url | type == "string" and (length > 0)) and (.branch | type == "string" and (length > 0)))' >/dev/null \

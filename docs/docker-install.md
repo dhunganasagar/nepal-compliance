@@ -27,25 +27,23 @@ cp .env.example .env
 Edit the `.env` file with your own values. For eg:
 
 ```
-DOCKERHUB_USERNAME=your-dockerhub-username
 ADMIN_PASSWORD=your-admin-password
 DB_ROOT_PASSWORD=your-db-root-password
 ```
-Create a Docker Hub repository named `nepal-compliance` under this username. Also add
-`DOCKERHUB_USERNAME` as a repository variable in GitHub Actions so the build publishes
-to the same Docker Hub namespace. Set the `DOCKER_USERNAME` and `DOCKER_PASSWORD`
-Actions secrets to your Docker Hub username and an access token with write permission.
+Create the Docker Hub repository `blipactsaward/nepal-compliance`. Set the
+`DOCKER_USERNAME` and `DOCKER_PASSWORD` GitHub Actions secrets to your Docker Hub
+username and an access token with write permission.
 ***Note: The `.env` file should be placed at the root of the project directory next to your `compose.yaml` file.***
 
 
 ## Step 3: Pull the Docker Image
 ### Pull the default `latest` tag from DockerHub
 ```
-docker pull YOUR_DOCKERHUB_USERNAME/nepal-compliance:latest
+docker pull blipactsaward/nepal-compliance:latest
 ```
 **Or**, specify a VERSION_TAG. For eg:
 ```
-docker pull YOUR_DOCKERHUB_USERNAME/nepal-compliance:YOUR_VERSION_TAG
+docker pull blipactsaward/nepal-compliance:YOUR_VERSION_TAG
 ```
 
 ## Step 4: Run Nepal Compliance with Docker Compose
@@ -76,7 +74,6 @@ These variables are defined in an `.env` file and used to inject configuration i
 | Key                         | Value                     | Description                                               |
 |-----------------------------|---------------------------|-----------------------------------------------------------|
 | `VERSION_TAG`               | `latest`                  | Version of the current Docker image tag. Default `latest` |
-| `DOCKERHUB_USERNAME`        | `your-dockerhub-username` | Docker Hub account that owns the `nepal-compliance` image. |
 | `DB_HOST`                   | `db`                      | Hostname of the MariaDB container.                        |
 | `DB_PORT`                   | `"3306"`                  | Port for the database (MySQL/MariaDB).                    |
 | `MYSQL_ROOT_PASSWORD`       | `your-mysql-root-password`| Root password for MySQL (if used).                        |
